@@ -1,0 +1,60 @@
+name: Build, Test & Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore & Test
+        run: dotnet test RH-Cleaner.sln -c Release --verbosity normal
+
+      - name: Publish Standalone (win-x64 self-contained)
+        run: dotnet publish src/RHCleaner.App/RHCleaner.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -p:DebugSymbols=false -o publish/standalone
+
+      - name: Publish Lite (win-x64 framework-dependent)
+        run: dotnet publish src/RHCleaner.App/RHCleaner.App.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=false -p:DebugType=none -p:DebugSymbols=false -o publish/lite
+
+      - name: Package release zip archives
+        shell: powershell
+        run: |
+          Compress-Archive -Path publish/standalone/RH-Cleaner.exe -DestinationPath publish/RH-Cleaner-Standalone-x64.zip -Force
+          Compress-Archive -Path publish/lite/RH-Cleaner.exe -DestinationPath publish/RH-Cleaner-Lite-x64.zip -Force
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: RH-Cleaner-x64
+          path: |
+            publish/RH-Cleaner-Standalone-x64.zip
+            publish/RH-Cleaner-Lite-x64.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            publish/RH-Cleaner-Standalone-x64.zip
+            publish/RH-Cleaner-Lite-x64.zip

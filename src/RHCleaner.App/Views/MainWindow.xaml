@@ -1,0 +1,313 @@
+<Window x:Class="RHCleaner.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:RHCleaner.App.ViewModels"
+        Title="{Binding WindowTitle}"
+        Width="580"
+        Height="705"
+        MinWidth="520"
+        MinHeight="615"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgWindowBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <Grid Margin="20,14,20,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="96" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="RH-CLEANER"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource AccentCyanBrush}" />
+                <TextBlock Text="Safe Windows Cleaner for Artists &amp; Gamers"
+                           FontSize="12"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Margin="0,2,0,0" />
+            </StackPanel>
+
+            <Image Grid.Column="1"
+                   Source="pack://application:,,,/Assets/logo.png"
+                   Width="72"
+                   Height="72"
+                   Margin="12,0,0,0"
+                   Stretch="Uniform"
+                   VerticalAlignment="Center"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+        </Grid>
+
+        <!-- Action Header Row -->
+        <Grid Grid.Row="1" Margin="0,12,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="What to clean:"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       VerticalAlignment="Center" />
+
+            <Button Grid.Column="1"
+                    Content="Protected Apps &amp; Games"
+                    Style="{StaticResource OutlineSubtleButtonStyle}"
+                    Command="{Binding OpenProtectedAppsCommand}" />
+        </Grid>
+
+        <!-- 8 Categories Card -->
+        <Border Grid.Row="2"
+                Style="{StaticResource CardBorderStyle}"
+                Padding="12,7">
+            <ItemsControl ItemsSource="{Binding Categories}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <Grid Margin="0,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <CheckBox Grid.Column="0"
+                                          Style="{StaticResource DarkCheckBoxStyle}"
+                                          Content="{Binding Label}"
+                                          FontSize="12.5"
+                                          IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                          IsEnabled="{Binding DataContext.CanEditOptions, RelativeSource={RelativeSource AncestorType=Window}}" />
+
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding PreviewText}"
+                                           FontSize="11.5"
+                                           Margin="10,0,0,0"
+                                           MaxWidth="185"
+                                           TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding PreviewText}"
+                                           VerticalAlignment="Center"
+                                           TextAlignment="Right">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsHighlightPreview}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource AccentGreenBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+
+                            <Border Height="1"
+                                    Margin="0,5,0,3"
+                                    Background="{StaticResource BorderSubtleBrush}">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ShowDividerBelow}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                            </Border>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <!-- Weekly Schedule Toggle -->
+        <CheckBox Grid.Row="3"
+                  Margin="2,9,0,9"
+                  Style="{StaticResource DarkCheckBoxStyle}"
+                  FontSize="12.5"
+                  Foreground="{StaticResource TextSecondaryBrush}"
+                  Content="Run automatically once a week (Sundays at 3:00 AM)"
+                  IsChecked="{Binding IsWeeklyScheduleEnabled, Mode=TwoWay}"
+                  IsEnabled="{Binding CanToggleSchedule}" />
+
+        <!-- Primary Action Buttons -->
+        <Grid Grid.Row="4" Margin="0,0,0,9">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="1.2*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="0.72*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Content="Scan (Preview)"
+                    Style="{StaticResource OutlineAccentButtonStyle}"
+                    Padding="12,8"
+                    Command="{Binding ScanCommand}" />
+
+            <Button Grid.Column="2"
+                    Content="Start Cleaning"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Padding="12,8"
+                    Command="{Binding CleanCommand}" />
+
+            <Button Grid.Column="4"
+                    Content="Cancel"
+                    Style="{StaticResource OutlineCancelButtonStyle}"
+                    Padding="10,8"
+                    Command="{Binding CancelCommand}" />
+        </Grid>
+
+        <!-- Status Line & Progress Bar -->
+        <StackPanel Grid.Row="5" Margin="0,0,0,8">
+            <TextBlock Text="{Binding StatusText}"
+                       FontSize="12"
+                       Margin="0,0,0,5"
+                       TextTrimming="CharacterEllipsis">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ProgressTone}" Value="{x:Static vm:ProgressTone.Success}">
+                                <Setter Property="Foreground" Value="{StaticResource AccentGreenBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ProgressTone}" Value="{x:Static vm:ProgressTone.Cancelled}">
+                                <Setter Property="Foreground" Value="{StaticResource AccentRedBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}">
+                <ProgressBar.Style>
+                    <Style TargetType="ProgressBar" BasedOn="{StaticResource DarkProgressBarStyle}">
+                        <Setter Property="Foreground" Value="{StaticResource AccentCyanBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ProgressTone}" Value="{x:Static vm:ProgressTone.Success}">
+                                <Setter Property="Foreground" Value="{StaticResource AccentGreenBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ProgressTone}" Value="{x:Static vm:ProgressTone.Cancelled}">
+                                <Setter Property="Foreground" Value="{StaticResource AccentRedBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ProgressBar.Style>
+            </ProgressBar>
+        </StackPanel>
+
+        <!-- Summary Report Box -->
+        <TextBox Grid.Row="6"
+                 Style="{StaticResource ReportTextBoxStyle}"
+                 Text="{Binding ReportText, Mode=OneWay}" />
+
+        <!-- Footer -->
+        <Border Grid.Row="7"
+                Margin="0,9,0,0"
+                Padding="0,8,0,0"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- GitHub Release Status (replaces author label) -->
+                <Grid Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ReleaseStatusText}"
+                               FontSize="11.5"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               ToolTip="{Binding ReleaseTooltip}"
+                               VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsNewReleaseAvailable}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <TextBlock FontSize="12"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               ToolTip="{Binding ReleaseTooltip}">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#FFB703"
+                                              BlurRadius="10"
+                                              ShadowDepth="0"
+                                              Opacity="0.9" />
+                        </TextBlock.Effect>
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsNewReleaseAvailable}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                        <Hyperlink NavigateUri="{Binding ReleaseDownloadUri}"
+                                   RequestNavigate="OnLinkNavigate">
+                            <Hyperlink.Style>
+                                <Style TargetType="Hyperlink">
+                                    <Setter Property="Foreground" Value="#FFD166" />
+                                    <Setter Property="TextDecorations" Value="None" />
+                                    <Setter Property="Cursor" Value="Hand" />
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Foreground" Value="#FFF0A8" />
+                                            <Setter Property="TextDecorations" Value="Underline" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Hyperlink.Style>
+                            <Run Text="{Binding ReleaseStatusText, Mode=OneWay}" />
+                        </Hyperlink>
+                    </TextBlock>
+                </Grid>
+
+                <TextBlock Grid.Column="1"
+                           FontSize="11.5"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center">
+                    <Hyperlink Style="{StaticResource FooterHyperlinkStyle}"
+                               NavigateUri="https://web.facebook.com/ramihendi.artworks"
+                               RequestNavigate="OnLinkNavigate">Facebook</Hyperlink>
+                    <Run Text="  •  " Foreground="{StaticResource TextMutedBrush}" />
+                    <Hyperlink Style="{StaticResource FooterHyperlinkStyle}"
+                               NavigateUri="https://www.linkedin.com/in/ramihendi"
+                               RequestNavigate="OnLinkNavigate">LinkedIn</Hyperlink>
+                    <Run Text="  •  " Foreground="{StaticResource TextMutedBrush}" />
+                    <Hyperlink Style="{StaticResource FooterHyperlinkStyle}"
+                               NavigateUri="mailto:rhhendy@gmail.com"
+                               RequestNavigate="OnLinkNavigate">rhhendy@gmail.com</Hyperlink>
+                </TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

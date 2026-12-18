@@ -1,0 +1,28 @@
+# Build outputs
+bin/
+obj/
+publish/
+out/
+
+# IDE & editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test & coverage
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+
+# OS & misc
+Thumbs.db
+Desktop.ini
+*.log
+
+# Local agent/planning scratch
+.superpowers/

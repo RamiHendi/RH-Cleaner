@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RH-Cleaner — Safe Windows Cleaner for Artists &amp; Gamers</title>
+  <meta name="description" content="Free, open-source Windows 10/11 drive cleaner and safe optimizer built for 3D artists, video editors, and PC gamers. Adaptive 30/90-day GPU shader protection, zero bloat, zero snake oil." />
+  <meta property="og:title" content="RH-Cleaner — Safe Windows Cleaner for Artists &amp; Gamers" />
+  <meta property="og:description" content="Reclaim gigabytes on Drive C without wiping active GPU shader caches or breaking creative software. Open-source MIT utility by Rami Hendi." />
+  <meta property="og:image" content="https://ramihendi.github.io/RH-Cleaner/assets/screenshot-main.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ramihendi.github.io/RH-Cleaner/" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-grid">
+      <a class="brand" href="#top" aria-label="RH-Cleaner home">
+        <img src="assets/logo.png" alt="RH-Cleaner logo" width="36" height="36" class="brand-logo" />
+        <span class="brand-name">RH-Cleaner</span>
+        <span class="version-pill" data-version-tag>v3.0.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#sandbox">Try Simulator</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#shaders">Shader Guard</a>
+        <a href="#targets">What It Cleans</a>
+        <a href="#principles">What It Refuses</a>
+        <a href="#author">Developer</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm" href="https://github.com/RamiHendi/RH-Cleaner" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm" href="#download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01 HERO + AUTHENTIC DARK APP SIMULATOR -->
+    <section class="section hero" id="top">
+      <div class="container">
+        <div class="swiss-grid hero-grid">
+          <div class="hero-copy">
+            <p class="folio"><span class="folio-num">01</span> Windows 10 / 11 (x64) &middot; Open-Source MIT</p>
+            <h1>Clean Drive C without triggering shader stutter.</h1>
+            <p class="lead">
+              A free, zero-bloat Windows cleaner built for 3D artists, video editors, and PC gamers.
+              One plain-English screen. Automatic 30/90-day GPU shader protection. Zero registry snake oil,
+              zero background daemons, and zero cookies touched.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" id="hero-download-standalone" href="https://github.com/RamiHendi/RH-Cleaner/releases/latest" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+                Download Standalone
+                <span class="btn-meta" data-version-tag>v3.0.0</span>
+              </a>
+              <a class="btn btn-outline" href="#screenshots">View real screenshots</a>
+            </div>
+
+            <dl class="facts-strip">
+              <div class="fact">
+                <dt>Protected creative apps</dt>
+                <dd class="numeral">24</dd>
+              </div>
+              <div class="fact">
+                <dt>Adaptive shader window</dt>
+                <dd class="numeral">30 / 90d</dd>
+              </div>
+              <div class="fact">
+                <dt>Automated unit tests</dt>
+                <dd class="numeral">76</dd>
+              </div>
+              <div class="fact">
+                <dt>Background services</dt>
+                <dd class="numeral">0</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-sandbox" id="sandbox" aria-label="Interactive RH-Cleaner Simulator">
+            <!-- External simulation controls (Swiss chrome above the authentic dark desktop app) -->
+            <div class="sandbox-controls-bar">
+              <div class="sandbox-controls-head">
+                <span class="guards-label">Simulate running apps on your PC:</span>
+                <span class="sandbox-badge">Interactive preview &middot; Sample sizes</span>
+              </div>
+              <div class="guard-toggles" role="group" aria-label="Simulate running processes">
+                <button type="button" class="chip" id="guard-blender" aria-pressed="false">
+                  <span class="chip-dot" aria-hidden="true"></span>
+                  Blender.exe
+                </button>
+                <button type="button" class="chip" id="guard-chrome" aria-pressed="true">
+                  <span class="chip-dot" aria-hidden="true"></span>
+                  chrome.exe
+                </button>
+                <button type="button" class="chip" id="guard-wuauserv" aria-pressed="true">
+                  <span class="chip-dot" aria-hidden="true"></span>
+                  Windows Update
+                </button>
+              </div>
+            </div>
+
+            <!-- Authentic Dark Windows 11 RH-Cleaner App Replica -->
+            <div class="rh-window" id="rh-sim-window">
+              <div class="rh-titlebar">
+                <div class="rh-titlebar-left">
+                  <img src="assets/logo.png" alt="" width="16" height="16" />
+                  <span>RH-Cleaner <span data-version-tag>v3.0.0</span></span>
+                </div>
+                <div class="rh-caption-btns" aria-hidden="true">
+                  <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" stroke="currentColor" stroke-width="1"/></svg>
+                  <svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+                  <svg viewBox="0 0 12 12"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1"/></svg>
+                </div>
+              </div>
+
+              <div class="rh-body">
+                <div class="rh-header">
+                  <div>
+                    <div class="rh-logo-title">RH-CLEANER</div>
+                    <div class="rh-logo-sub">Safe Windows Cleaner for Artists &amp; Gamers</div>
+                  </div>
+                  <img src="assets/logo.png" alt="RH-Cleaner" width="52" height="52" class="rh-header-logo" />
+                </div>
+
+                <div class="rh-action-head">
+                  <span>What to clean:</span>
+                  <button type="button" class="rh-btn-subtle" id="sim-open-protected">Protected Apps &amp; Games</button>
+                </div>
+
+                <div class="rh-card" id="sim-categories" role="list"></div>
+
+                <label class="rh-weekly">
+                  <input type="checkbox" class="rh-cb" id="sim-weekly" />
+                  <span>Run automatically once a week (Sundays at 3:00 AM)</span>
+                </label>
+
+                <div class="rh-btn-row">
+                  <button type="button" class="rh-btn rh-btn-scan" id="sim-scan">Scan (Preview)</button>
+                  <button type="button" class="rh-btn rh-btn-start" id="sim-clean">Start Cleaning</button>
+                  <button type="button" class="rh-btn rh-btn-cancel" id="sim-reset">Reset</button>
+                </div>
+
+                <div class="rh-status-wrap">
+                  <div class="rh-status" id="sim-status" aria-live="polite">
+                    Ready &mdash; auto-runs DNS Flush &amp; SSD TRIM safely.
+                  </div>
+                  <div class="rh-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sim-progressbar">
+                    <div class="rh-progress-fill" id="sim-progress-fill"></div>
+                  </div>
+                </div>
+
+                <pre class="rh-report" id="sim-report">Click "Scan (Preview)" to see how much space can be safely freed,
+or click "Start Cleaning" to clean now.
+
+Built-in protection guards 24 creative apps and active game shaders (30–90 days).</pre>
+
+                <div class="rh-footer">
+                  <span class="rh-footer-ver">Latest Version: <span data-version-tag>v3.0.0</span></span>
+                  <span class="rh-footer-links">Facebook &middot; LinkedIn &middot; rhhendy@gmail.com</span>
+                </div>
+              </div>
+
+              <!-- In-Simulator Protected Apps & Games Modal Overlay (mirrors Image #2) -->
+              <div class="rh-modal-backdrop" id="sim-protected-modal" hidden>
+                <div class="rh-modal" role="dialog" aria-modal="true" aria-labelledby="sim-modal-title">
+                  <div class="rh-modal-bar">
+                    <div class="rh-titlebar-left">
+                      <img src="assets/logo.png" alt="" width="14" height="14" />
+                      <span>Protected Apps &amp; Games</span>
+                    </div>
+                    <button type="button" class="rh-modal-x" id="sim-modal-close-x" aria-label="Close modal">
+                      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.2"/></svg>
+                    </button>
+                  </div>
+                  <div class="rh-modal-body">
+                    <div class="rh-modal-heading" id="sim-modal-title">Protected Apps &amp; Games</div>
+                    <p class="rh-modal-desc">Add executables whose shader caches should always be kept safe during cleanup.</p>
+                    <div class="rh-modal-list">
+                      <div class="rh-modal-item">
+                        <strong>blender.exe</strong>
+                        <span>C:\Program Files\Blender Foundation\Blender 5.3\blender.exe</span>
+                      </div>
+                    </div>
+                    <div class="rh-modal-actions">
+                      <span class="rh-modal-pill rh-modal-pill-cyan">Add Game/App...</span>
+                      <span class="rh-modal-pill rh-modal-pill-red">Remove</span>
+                      <button type="button" class="rh-btn-subtle rh-modal-close-btn" id="sim-modal-close">Close</button>
+                    </div>
+                    <div class="rh-modal-note">
+                      Built-in protection is already active for 24 creative apps (Blender, Unreal, Maya, Premiere, Photoshop, DaVinci Resolve, SolidWorks, etc.) plus automatic adaptive shader protection (30–90 days) for all games.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 REAL WINDOWS 11 SCREENSHOTS -->
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <p class="folio"><span class="folio-num">02</span> Real Windows 11 Interface</p>
+          <h2>Captured live on Windows 11. Zero clutter, Per-Monitor DPI crisp.</h2>
+          <p class="section-intro">
+            What you see is the exact production dark WPF interface &mdash; live adaptive 90-day shader protection, real-time process and service safety notes, and the Protected Apps &amp; Games manager. Click either capture to inspect at full size.
+          </p>
+        </div>
+
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="assets/screenshot-main.png" data-lightbox-caption="Main Window — Live Preview Scan showing 90-day adaptive shader protection (190 files kept safe) and automatic process/service safety skips.">
+              <img src="assets/screenshot-main.png" alt="RH-Cleaner main window running a live preview scan on Windows 11" loading="lazy" />
+            </button>
+            <figcaption class="shot-caption">
+              <strong>Main Window &mdash; Live Preview Scan</strong>
+              <span>Shows exact reclaimable bytes, 90-day adaptive shader window (190 files kept safe), automatic skip notes for active Chrome &amp; Windows Update, and live GitHub version status in the footer.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="assets/screenshot-protected-apps.png" data-lightbox-caption="Protected Apps & Games Manager — View, add, or remove custom executables alongside the 24 built-in creative apps.">
+              <img src="assets/screenshot-protected-apps.png" alt="RH-Cleaner Protected Apps & Games modal dialog on Windows 11" loading="lazy" />
+            </button>
+            <figcaption class="shot-caption">
+              <strong>Protected Apps &amp; Games Manager</strong>
+              <span>Add or remove any custom game or creative <code>.exe</code> in one click. Changes save immediately to <code>settings.json</code> and are honored in both interactive and <code>--silent</code> weekly runs.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 ADAPTIVE GPU SHADER PROTECTION -->
+    <section class="section" id="shaders">
+      <div class="container">
+        <div class="section-head">
+          <p class="folio"><span class="folio-num">03</span> Signature Engineering</p>
+          <h2>Adaptive 30 / 90-day GPU shader protection.</h2>
+          <p class="section-intro">
+            Generic cleaners wipe NVIDIA, AMD, Intel, and DirectX shader caches blindly &mdash; causing frame-time stutter in games
+            and long shader recompilation stalls in Unreal Engine, Blender, and DaVinci Resolve. RH-Cleaner reads Windows' actual NTFS
+            tracking state and adapts automatically.
+          </p>
+        </div>
+
+        <div class="shader-explorer">
+          <div class="ntfs-switch-row">
+            <div>
+              <p class="label-strong">Windows Registry State: <code>NtfsDisableLastAccessUpdate</code></p>
+              <p class="muted-note" id="ntfs-explanation">
+                Default on Windows 10/11 drives larger than 128 GB: NTFS does not update LastAccessTime on read, so RH-Cleaner widens protection to 90 days.
+              </p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Windows NTFS LastAccess mode">
+              <div class="segmented-indicator" id="ntfs-indicator" aria-hidden="true"></div>
+              <button type="button" role="tab" class="seg-btn is-active" id="mode-90" aria-selected="true" data-days="90">
+                Disabled / Default &rarr; 90 Days
+              </button>
+              <button type="button" role="tab" class="seg-btn" id="mode-30" aria-selected="false" data-days="30">
+                Enabled (0) &rarr; 30 Days
+              </button>
+            </div>
+          </div>
+
+          <div class="shader-buckets" id="shader-buckets"></div>
+
+          <div class="shader-dirs-strip">
+            <span class="label-strong">8 directories scanned recursively (reparse-point safe):</span>
+            <ul class="dir-pills">
+              <li>D3DSCache</li>
+              <li>NVIDIA\DXCache</li>
+              <li>NVIDIA\GLCache</li>
+              <li>NVIDIA\NV_Cache</li>
+              <li>AMD\DxCache</li>
+              <li>AMD\DxcCache</li>
+              <li>AMD\GLCache</li>
+              <li>Intel\ShaderCache</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="apps-block">
+          <div class="apps-head">
+            <h3>24 built-in protected creative apps <span class="muted-inline">+ custom game &amp; app manager</span></h3>
+            <p class="muted-note">If any listed application or user-added <code>.exe</code> is running, GPU shader cleanup pauses completely.</p>
+          </div>
+          <ul class="app-grid" id="protected-apps-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 WHAT IT CLEANS & OPTIMIZES -->
+    <section class="section section-alt" id="targets">
+      <div class="container">
+        <div class="section-head">
+          <p class="folio"><span class="folio-num">04</span> Scope &amp; Coverage</p>
+          <h2>Six persistent categories, two manual one-shots, two automatic optimizations.</h2>
+          <p class="section-intro">
+            Every target is strictly regenerable cache or leftover installer data. Every destructive one-shot resets to unchecked on startup and is excluded from weekly silent runs.
+          </p>
+        </div>
+
+        <div class="category-matrix">
+          <article class="matrix-cell">
+            <span class="cell-num">01</span>
+            <h3>Temporary &amp; Crash Files</h3>
+            <p>User &amp; Windows Temp (skips files modified in the last 10 minutes), WER error reports, CrashDumps, Minidump, <code>MEMORY.DMP</code>, and top-level <code>*.chk</code> fragments.</p>
+            <span class="cell-tag">Persistent &middot; Checked by default</span>
+          </article>
+
+          <article class="matrix-cell">
+            <span class="cell-num">02</span>
+            <h3>Web Browsers Cache</h3>
+            <p>Disk, code, and GPU caches across all profiles of Chrome, Edge, Brave, Vivaldi, Opera, Opera GX, and Firefox (<code>%LOCALAPPDATA%</code>). Skipped automatically if the browser is open.</p>
+            <span class="cell-tag">Cache only &middot; Zero logins touched</span>
+          </article>
+
+          <article class="matrix-cell">
+            <span class="cell-num">03</span>
+            <h3>Gaming, Creative &amp; Driver Leftovers</h3>
+            <p>Unpacked NVIDIA/AMD/Intel driver folders, Discord, Steam web/logs, Epic, EA, Battle.net, Ubisoft, Spotify, Adobe Media Cache &amp; Peak Files, and Resolve/Unreal/Autodesk logs.</p>
+            <span class="cell-tag">Process-guarded &middot; No autosaves</span>
+          </article>
+
+          <article class="matrix-cell">
+            <span class="cell-num">04</span>
+            <h3>Windows Update &amp; System Cache</h3>
+            <p><code>SoftwareDistribution\Download</code>, Delivery Optimization (<code>NetworkService</code> path), and Explorer thumbnail/icon caches. Guards all transitional Windows service states.</p>
+            <span class="cell-tag">Service-guarded</span>
+          </article>
+
+          <article class="matrix-cell">
+            <span class="cell-num">05</span>
+            <h3>GPU Shader Cache (Safe)</h3>
+            <p>Recursive cleanup across DirectX, NVIDIA, AMD, and Intel shader caches with automatic 30/90-day NTFS-aware protection and corrupt/future timestamp safety.</p>
+            <span class="cell-tag">Adaptive protection</span>
+          </article>
+
+          <article class="matrix-cell">
+            <span class="cell-num">06</span>
+            <h3>Recent File History</h3>
+            <p>Clears only the 5 safe Windows Explorer MRU subkeys after exporting a verified, non-empty timestamped <code>.reg</code> backup (rotating and retaining the newest 5 backups).</p>
+            <span class="cell-tag">Auto-backed up &middot; Abort on failure</span>
+          </article>
+
+          <article class="matrix-cell matrix-cell-muted">
+            <span class="cell-num">07</span>
+            <h3>Deep Windows Cleanup (DISM)</h3>
+            <p>Runs official <code>Dism.exe /Online /Cleanup-Image /StartComponentCleanup</code> (never <code>/ResetBase</code>) to reclaim WinSxS space while keeping update rollback intact.</p>
+            <span class="cell-tag">Manual one-shot &middot; Excluded from --silent</span>
+          </article>
+
+          <article class="matrix-cell matrix-cell-muted">
+            <span class="cell-num">08</span>
+            <h3>Empty Recycle Bin + Auto Optimizers</h3>
+            <p>Optional manual Recycle Bin purge via <code>SHEmptyRecycleBinW</code>. Every real clean automatically finishes with <strong>DNS Flush</strong> and verified <strong>SSD-only TRIM</strong> (<code>defrag /L</code>).</p>
+            <span class="cell-tag">Zero SSD defragmentation</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 HONEST ENGINEERING / ANTI-SNAKE-OIL MANIFESTO -->
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-head">
+          <p class="folio"><span class="folio-num">05</span> Engineering Discipline</p>
+          <h2>What RH-Cleaner refuses to do.</h2>
+          <p class="section-intro">
+            Trust in an elevated Windows utility is earned by restraint. Every item below is explicitly forbidden in the codebase and verified by automated tests.
+          </p>
+        </div>
+
+        <div class="refusal-grid">
+          <div class="refusal-item">
+            <h3>No aggressive registry cleaning</h3>
+            <p>Never deletes COM, DLL, firewall, or application keys that break Adobe, Autodesk, or game plugins.</p>
+          </div>
+          <div class="refusal-item">
+            <h3>No RAM booster gimmicks</h3>
+            <p>Never calls <code>EmptyWorkingSet</code> to fake free RAM at the cost of disk re-reads and game micro-stutter.</p>
+          </div>
+          <div class="refusal-item">
+            <h3>No Prefetch or CBS log deletion</h3>
+            <p>Leaves Windows Prefetch intact for fast app launches and preserves CBS logs for <code>sfc</code>/<code>DISM</code> diagnostics.</p>
+          </div>
+          <div class="refusal-item">
+            <h3>No SSD defragmentation</h3>
+            <p>Queries physical disk seek-penalty via <code>IOCTL_STORAGE_QUERY_PROPERTY</code> and runs retrim-only <code>/L</code> exclusively on verified SSDs.</p>
+          </div>
+          <div class="refusal-item">
+            <h3>No symlink or DLL-planting exposure</h3>
+            <p>Skips <code>FileAttributes.ReparsePoint</code> on every walk, trims trailing junction slashes, and locks Win32 P/Invoke loads to <code>System32</code>.</p>
+          </div>
+          <div class="refusal-item">
+            <h3>No background services or telemetry</h3>
+            <p>Uses Windows Task Scheduler 2.0 COM for optional weekly runs (no <code>schtasks.exe</code> spawning) and logs cleans locally in a rolling 2 MB file.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 DOWNLOAD EDITIONS -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="section-head">
+          <p class="folio"><span class="folio-num">06</span> Download &amp; Source</p>
+          <h2>Two clean builds. Same verified source.</h2>
+          <p class="section-intro">
+            Latest release <strong data-version-tag>v3.0.0</strong> &mdash; built automatically by GitHub Actions on <code>windows-latest</code> after all 76 xUnit tests pass. Portable single-file executables with no installer required.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card download-card-primary">
+            <div class="download-top">
+              <span class="edition-label">Recommended for most users</span>
+              <span class="edition-size">~64 MB zip</span>
+            </div>
+            <h3>Standalone Edition (x64)</h3>
+            <p>Self-contained single <code>RH-Cleaner.exe</code>. Bundles everything needed &mdash; extract and run on any Windows 10 (1903+) or Windows 11 PC.</p>
+            <div class="download-actions">
+              <a class="btn btn-primary" id="dl-standalone" href="https://github.com/RamiHendi/RH-Cleaner/releases/latest" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+                Download Standalone <span class="btn-meta" data-version-tag>v3.0.0</span>
+              </a>
+              <span class="edition-file">RH-Cleaner-Standalone-x64.zip</span>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div class="download-top">
+              <span class="edition-label">Minimal footprint</span>
+              <span class="edition-size">&lt; 1 MB zip</span>
+            </div>
+            <h3>Lite Edition (x64)</h3>
+            <p>Identical app without bundled runtime (~811 KB executable). Ideal if you already have the .NET 8.0 Desktop Runtime installed.</p>
+            <div class="download-actions">
+              <a class="btn btn-outline" id="dl-lite" href="https://github.com/RamiHendi/RH-Cleaner/releases/latest" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+                Download Lite (<span data-version-tag>v3.0.0</span>)
+              </a>
+              <span class="edition-file">RH-Cleaner-Lite-x64.zip</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cli-strip">
+          <div class="cli-copy">
+            <strong>Headless weekly automation:</strong> Run <code>RH-Cleaner.exe --silent</code> or enable weekly Sunday 3:00 AM cleanup in one click.
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="copy-cli" data-cmd="RH-Cleaner.exe --silent">
+            Copy CLI command
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 ABOUT THE DEVELOPER -->
+    <section class="section" id="author">
+      <div class="container">
+        <div class="swiss-grid author-grid">
+          <div class="author-left">
+            <p class="folio"><span class="folio-num">07</span> Built By</p>
+            <h2>Rami Hendi</h2>
+            <p class="author-role">3D Artist &amp; Software Developer</p>
+          </div>
+
+          <div class="author-right">
+            <p class="author-bio">
+              RH-Cleaner started from a real workstation frustration: 3D production tools, video caches, unpacked GPU drivers, and modern
+              games silently consume tens of gigabytes on Drive C &mdash; while generic PC cleaners either wipe active shader caches or push bloatware.
+              RH-Cleaner (<span data-version-tag>v3.0.0</span>) is released open-source under the MIT License so every artist, gamer, and developer can inspect every line of code before running it.
+            </p>
+
+            <div class="author-links">
+              <a class="author-link" href="https://github.com/RamiHendi/RH-Cleaner" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Repository</span>
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </a>
+              <a class="author-link" href="https://www.linkedin.com/in/ramihendi" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </a>
+              <a class="author-link" href="https://web.facebook.com/ramihendi.artworks" target="_blank" rel="noopener noreferrer">
+                <span>Facebook</span>
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </a>
+              <a class="author-link" href="mailto:rhhendy@gmail.com">
+                <span>rhhendy@gmail.com</span>
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-left">
+        <span>Latest Version: <span data-version-tag>v3.0.0</span></span>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <span>MIT License</span>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <span>Developed by Rami Hendi</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://github.com/RamiHendi/RH-Cleaner/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/RamiHendi/RH-Cleaner/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Full-size screenshot">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+        <button type="button" class="btn btn-outline btn-sm" id="lightbox-close">Close (Esc)</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
