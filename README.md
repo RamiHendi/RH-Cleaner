@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="RH-Cleaner Logo" width="128" />
+  <img src="assets/logo.png" alt="RH-Cleaner Logo" width="256" />
 </p>
 
 <h1 align="center">RH-Cleaner</h1>
